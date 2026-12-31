@@ -54,3 +54,10 @@
 .payhip-book-card>.button{width:100%;font-size:.84rem}
 @media(max-width:900px){.payhip-book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.payhip-book-grid{gap:10px}.payhip-book-card{padding:11px}.payhip-book-cover{min-height:100px;font-size:2rem}.payhip-book-card h3{font-size:.88rem}.payhip-book-card p{font-size:.75rem}.payhip-book-price{font-size:1rem}.payhip-book-card>.button{font-size:.73rem;padding:8px 6px}}
+
+
+/* Amazon Associates link disclosure */
+.affiliate-link-note{display:block;margin-top:8px;color:var(--muted);font-size:.72rem;line-height:1.45}
+.product-actions .amazon-buy-link{background:#fff;border:1px solid #d7a84b;color:#67460c}
+.product-actions .amazon-buy-link:hover{background:#fff7e5;border-color:#c18b24}
+@media(max-width:520px){.product-actions{flex-wrap:wrap}.product-actions .button{min-width:0}}
