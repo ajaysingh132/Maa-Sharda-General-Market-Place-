@@ -1,4 +1,4 @@
-const CACHE_NAME = "maa-sharda-market-v6";
+const CACHE_NAME = "maa-sharda-market-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
