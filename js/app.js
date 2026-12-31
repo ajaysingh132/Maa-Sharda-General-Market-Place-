@@ -1,6 +1,7 @@
-/* Maa Sharda General Marketplace — demo frontend only.
-   Product records are illustrative. Connect a secure database before real operations. */
+/* Maa Sharda General Marketplace — demo catalogue with Amazon Associates tagged search links. */
 const SUPPORT_WHATSAPP = "919098682878";
+const AMAZON_ASSOCIATE_TAG = "maashardamark-21";
+const amazonSearchUrl = productName => "https://www.amazon.in/s?" + new URLSearchParams({k:productName,tag:AMAZON_ASSOCIATE_TAG}).toString();
 const products = [
   {id:"DEMO-001",name:"फास्ट चार्जर",category:"मोबाइल",icon:"🔌",price:199,unit:"प्रति नग",min:1,mode:["retail","wholesale"],note:"मोबाइल एक्सेसरीज़ • डेमो"},
   {id:"DEMO-002",name:"मोबाइल कवर",category:"मोबाइल",icon:"📱",price:60,unit:"प्रति नग से",min:10,mode:["wholesale"],note:"मॉडल और उपलब्धता सप्लायर से जाँचें"},
@@ -39,7 +40,7 @@ function renderProducts(){
   grid.innerHTML = filtered.map(p => {
     const modeLabel = p.mode.includes("wholesale") && p.mode.includes("retail") ? "होलसेल + फुटकर" : p.mode.includes("wholesale") ? "होलसेल" : "फुटकर";
     const message = encodeURIComponent("नमस्ते, माँ शारदा जनरल मार्केटप्लेस पर इस डेमो उत्पाद के बारे में जानकारी चाहिए: "+p.name+" ("+p.id+"). कृपया वास्तविक उपलब्धता, कीमत, न्यूनतम ऑर्डर और डिलीवरी की जानकारी दें।");
-    return '<article class="product-card"><div class="product-icon" aria-hidden="true">'+p.icon+'</div><span class="product-type">'+p.category+' • '+modeLabel+'</span><h3>'+p.name+'</h3><p>'+p.note+'</p><div class="product-price">'+money(p.price)+'</div><div class="product-meta">'+p.unit+' · न्यूनतम मात्रा: '+p.min+'</div><div class="product-actions"><a class="button" href="https://wa.me/'+SUPPORT_WHATSAPP+'?text='+message+'" target="_blank" rel="noopener">पूछताछ</a></div></article>';
+    return '<article class="product-card"><div class="product-icon" aria-hidden="true">'+p.icon+'</div><span class="product-type">'+p.category+' • '+modeLabel+'</span><h3>'+p.name+'</h3><p>'+p.note+'</p><div class="product-price">'+money(p.price)+'</div><div class="product-meta">'+p.unit+' · न्यूनतम मात्रा: '+p.min+'</div><div class="product-actions"><a class="button" href="https://wa.me/'+SUPPORT_WHATSAPP+'?text='+message+'" target="_blank" rel="noopener noreferrer">पूछताछ</a><a class="button button-outline amazon-buy-link" href="'+amazonSearchUrl(p.name)+'" target="_blank" rel="sponsored nofollow noopener noreferrer">Amazon पर देखें ↗</a></div><small class="affiliate-link-note">Affiliate link • योग्य खरीद पर कमीशन मिल सकता है</small></article>';
   }).join("");
   emptyState.hidden = filtered.length > 0;
 }
