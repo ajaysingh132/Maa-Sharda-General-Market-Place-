@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon प्रोडक्ट | माँ शारदा जनरल मार्केटप्लेस</title>
+<style>
+:root{--g:#174b35;--y:#f2b705;--bg:#f5f8f6;--c:#fff;--t:#14261d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a14;--c:#18271f;--t:#e8f0eb;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 "Noto Sans Devanagari",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:20px 16px;border-bottom:6px solid var(--y)}
+header a{color:#fff}h1{margin:8px 0 0;font-size:1.5rem}
+main{max-width:760px;margin:auto;padding:16px}
+input{width:100%;padding:12px;font:inherit;border:2px solid var(--g);border-radius:8px;background:var(--c);color:var(--t)}
+h2{font-size:1.15rem;margin:24px 0 4px}
+ul{list-style:none;margin:0;padding:0;background:var(--c);border-radius:8px}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #8884}
+li a{background:var(--y);color:#14261d;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:6px;white-space:nowrap}
+footer{padding:16px;text-align:center;font-size:.9rem}
+.wa{display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header><a href="./">मुख्य पेज पर लौटें</a><h1>Amazon से खरीदें</h1></header>
+<main>
+<p>इन लिंक से योग्य खरीद पर माँ शारदा मार्केटप्लेस को कमीशन मिल सकता है। As an Amazon Associate I earn from qualifying purchases.</p>
+<input id="q" type="search" placeholder="प्रोडक्ट खोजें, जैसे चार्जर" aria-label="प्रोडक्ट खोजें">
+<div id="list"></div>
+</main>
+<footer><p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/918839365969?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%8F%E0%A4%95%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%A1%E0%A4%95%E0%A5%8D%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88">WhatsApp पर पूछें: 8839365969</a></p>कीमत और उपलब्धता Amazon.in पर देखें।</footer>
+<script>
+const TAG="maashardamark-21";
+const DATA={
+"मोबाइल एक्सेसरीज़":[["मोबाइल चार्जर","fast mobile charger"],["USB केबल","type c cable"],["पावर बैंक","power bank"],["ईयरफ़ोन","earphones with mic"],["मोबाइल कवर","mobile back cover"]],
+"घरेलू और किचन":[["पानी की बोतल","water bottle"],["स्टोरेज डिब्बे","kitchen storage containers"],["प्रेशर कुकर","pressure cooker"],["LED बल्ब","led bulb"],["पोछा सेट","floor mop set"]],
+"कॉस्मेटिक्स और निजी उपयोग":[["चूड़ी सेट","bangles set women"],["बिंदी","bindi pack"],["हेयर क्लिप","hair clips"],["फेस क्रीम","face cream"],["ट्रिमर","trimmer for men"]],
+"स्टेशनरी और पुस्तकें":[["कॉपी / नोटबुक","notebooks pack"],["पेन सेट","ball pen set"],["स्कूल बैग","school bag"],["प्रतियोगी परीक्षा पुस्तकें","competitive exam books hindi"],["बाल पुस्तकें","hindi story books for children"]]
+};
+const list=document.getElementById("list");
+function draw(f=""){
+  f=f.trim().toLowerCase();
+  list.innerHTML=Object.entries(DATA).map(([cat,items])=>{
+    const rows=items.filter(([n,k])=>(n+" "+k).toLowerCase().includes(f))
+      .map(([n,k])=>`<li><span>${n}</span><a target="_blank" rel="sponsored noopener" href="https://www.amazon.in/s?k=${encodeURIComponent(k)}&tag=${TAG}">Amazon पर देखें</a></li>`).join("");
+    return rows?`<h2>${cat}</h2><ul>${rows}</ul>`:"";
+  }).join("")||"<p>यह प्रोडक्ट सूची में नहीं है। दूसरा नाम लिखकर खोजें।</p>";
+}
+document.getElementById("q").addEventListener("input",e=>draw(e.target.value));
+draw();
+</script>
+</body>
+</html>
