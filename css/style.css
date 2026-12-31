@@ -61,3 +61,15 @@
 .product-actions .amazon-buy-link{background:#fff;border:1px solid #d7a84b;color:#67460c}
 .product-actions .amazon-buy-link:hover{background:#fff7e5;border-color:#c18b24}
 @media(max-width:520px){.product-actions{flex-wrap:wrap}.product-actions .button{min-width:0}}
+
+
+/* Amazon category affiliate catalogue */
+.amazon-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.amazon-category-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 20px #173c2a0a}
+.amazon-category-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:15px;background:#eef5ef;font-size:1.9rem}
+.amazon-category-card h3{margin:0;font-size:1.05rem;color:var(--green)}
+.amazon-category-card p{margin:0 0 8px;color:var(--muted);font-size:.86rem;line-height:1.6;flex:1}
+.amazon-category-button{width:100%;text-align:center}
+.amazon-category-disclosure{margin:18px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6}
+@media(max-width:900px){.amazon-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.amazon-category-grid{gap:10px}.amazon-category-card{padding:13px}.amazon-category-card h3{font-size:.9rem}.amazon-category-card p{font-size:.76rem}.amazon-category-button{font-size:.78rem;padding:9px 7px}}
